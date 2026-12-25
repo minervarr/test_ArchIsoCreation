@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-# Split layout: the program lives in the sibling repository src_ArchIsoCreation (env AIC_SRC_DIR).
+# Split layout: the program lives in the sibling repository src-arch-iso-builder (env AIC_SRC_DIR).
 REPO = Path(os.environ.get("AIC_SRC_DIR") or Path(__file__).resolve().parents[1])
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
