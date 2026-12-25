@@ -31,6 +31,24 @@ if(NOT EXISTS "${AIC_DOC_DIR}/docs")
   message(STATUS "test_ArchIsoCreation: doc_ArchIsoCreation not found at '${AIC_DOC_DIR}' (no test needs it).")
 endif()
 
+# Early warning: the 3 RenderTests tests need an archiso toolchain and the badged binary of ownAurRepos.
+if(AIC_TOOLCHAIN)
+  set(_aic_archiso "${AIC_TOOLCHAIN}/usr/share/archiso")
+else()
+  set(_aic_archiso "/usr/share/archiso")
+endif()
+if(NOT IS_DIRECTORY "${_aic_archiso}")
+  message(WARNING "test_ArchIsoCreation: no archiso toolchain found ('${_aic_archiso}' does not exist). "
+    "The RenderTests tests of archiso_unittest will fail. Install the 'archiso' package or pass -DAIC_TOOLCHAIN=<root containing usr/share/archiso>.")
+endif()
+set(_aic_badged "${AIC_SRC_DIR}/../ownAurRepos/badged-bin/badged-x86_64-unknown-linux-gnu")
+if(NOT EXISTS "${_aic_badged}")
+  message(WARNING "test_ArchIsoCreation: ownAurRepos badged binary not found ('${_aic_badged}'). "
+    "Place the ownAurRepos checkout as a sibling of src_ArchIsoCreation; otherwise the RenderTests tests of archiso_unittest will fail.")
+endif()
+unset(_aic_archiso)
+unset(_aic_badged)
+
 enable_testing()
 find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
 
