@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# test_ArchIsoCreation: tests of the Minerva archiso builder (Python package archiso_creation, unittest, 21 tests).
+# The program lives in a SIBLING repository (src_ArchIsoCreation); the documentation in doc_ArchIsoCreation.
+# Nothing is nested; override the paths with the cache variables below.
+# These tests only RENDER profiles into temporary folders: they never build an ISO and never need root.
+#
+#   cmake -S test_ArchIsoCreation -B build && ctest --test-dir build --output-on-failure
+#
+# External requirements of the render tests (same as the original project):
+#   - an archiso toolchain: /usr (package archiso) or -DAIC_TOOLCHAIN=<root containing usr/share/archiso>
+#   - the profile's `source` folder (~/code/vacamu/14ARP10 or $MINERVA_SOURCE)
+#   - the badged binary at <src_ArchIsoCreation>/../ownAurRepos/badged-bin/badged-x86_64-unknown-linux-gnu
+# Without them the three RenderTests tests fail with a message (as in the original); the others pass.
+cmake_minimum_required(VERSION 3.22)
+project(archiso_creation_tests NONE)
+
+set(AIC_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_ArchIsoCreation" CACHE PATH
+    "Path of the program repository (src_ArchIsoCreation)")
+set(AIC_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_ArchIsoCreation" CACHE PATH
+    "Path of the documentation repository (doc_ArchIsoCreation)")
+set(AIC_TOOLCHAIN "" CACHE PATH
+    "Optional archiso toolchain root (original: <repo>/build/toolchain); empty = /usr")
+get_filename_component(AIC_SRC_DIR "${AIC_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
+get_filename_component(AIC_DOC_DIR "${AIC_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
+if(NOT EXISTS "${AIC_SRC_DIR}/pyproject.toml" OR NOT EXISTS "${AIC_SRC_DIR}/src/archiso_creation/__init__.py")
+  message(FATAL_ERROR
+    "test_ArchIsoCreation: the program (src_ArchIsoCreation) was not found at '${AIC_SRC_DIR}'.\n"
+    "Clone/place src_ArchIsoCreation next to test_ArchIsoCreation, or pass -DAIC_SRC_DIR=/path/to/src_ArchIsoCreation.")
+endif()
+if(NOT EXISTS "${AIC_DOC_DIR}/docs")
+  message(STATUS "test_ArchIsoCreation: doc_ArchIsoCreation not found at '${AIC_DOC_DIR}' (no test needs it).")
+endif()
+
+enable_testing()
+find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+
+# The original command, run by hand from the repository root:  python -m unittest discover -s tests -v
+add_test(NAME archiso_unittest
+         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -v)
+set_tests_properties(archiso_unittest PROPERTIES
+    ENVIRONMENT "AIC_SRC_DIR=${AIC_SRC_DIR};AIC_TOOLCHAIN=${AIC_TOOLCHAIN};PYTHONDONTWRITEBYTECODE=1"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
