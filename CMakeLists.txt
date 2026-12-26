@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# test_ArchIsoBuilder: tests of the Minerva archiso builder (Python package archiso_creation, unittest, 21 tests).
+# test_ArchIsoBuilder: tests of the Minerva archiso builder (Python package archiso_creation, unittest, 21 tests; the developer front ends iso.py/iso-gui.py live in tools/).
 # The program lives in a SIBLING repository (src_ArchIsoBuilder); the documentation in doc_ArchIsoBuilder.
 # Nothing is nested; override the paths with the cache variables below.
 # These tests only RENDER profiles into temporary folders: they never build an ISO and never need root.
@@ -22,7 +22,7 @@ set(AIC_TOOLCHAIN "" CACHE PATH
     "Optional archiso toolchain root (original: <repo>/build/toolchain); empty = /usr")
 get_filename_component(AIC_SRC_DIR "${AIC_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(AIC_DOC_DIR "${AIC_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${AIC_SRC_DIR}/pyproject.toml" OR NOT EXISTS "${AIC_SRC_DIR}/src/archiso_creation/__init__.py")
+if(NOT EXISTS "${AIC_SRC_DIR}/profiles/videos.toml" OR NOT EXISTS "${AIC_SRC_DIR}/src/archiso_creation/__init__.py")
   message(FATAL_ERROR
     "test_ArchIsoBuilder: the program (src_ArchIsoBuilder) was not found at '${AIC_SRC_DIR}'.\n"
     "Clone/place src_ArchIsoBuilder next to test_ArchIsoBuilder, or pass -DAIC_SRC_DIR=/path/to/src_ArchIsoBuilder.")

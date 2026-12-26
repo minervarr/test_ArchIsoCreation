@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 # Split layout: the program lives in the sibling repository src_ArchIsoBuilder (env AIC_SRC_DIR).
-REPO = Path(os.environ.get("AIC_SRC_DIR") or Path(__file__).resolve().parents[1])
+REPO = Path(os.environ.get("AIC_SRC_DIR") or Path(__file__).resolve().parents[2] / "src_ArchIsoBuilder")
 sys.path.insert(0, str(REPO / "src"))
 
 from archiso_creation.build import find_toolchain, toolchain_share

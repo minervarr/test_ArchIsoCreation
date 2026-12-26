@@ -1,0 +1,25 @@
+# Developer packaging reference (moved out of src_ArchIsoBuilder). Not a release.
+# The core is src_ArchIsoBuilder/src/archiso_creation; the front ends are ../tools/archiso_frontends.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archiso-creation"
+version = "0.1.0"
+description = "Render and build the Minerva media live ISO"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyGObject>=3.42"]
+
+[project.scripts]
+minerva-iso = "archiso_frontends.cli:main"
+minerva-iso-gui = "archiso_frontends.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["../tools", "../../src_ArchIsoBuilder/src"]
+
+[tool.setuptools.package-data]
+archiso_creation = []
